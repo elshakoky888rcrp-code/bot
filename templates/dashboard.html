@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Antivirus SaaS</title>
+</head>
+<body>
+    <h1>Welcome, {{ user }} ({{ role }})</h1>
+    <p>License Key: {{ license_key }} | Expires: {{ exp_date if exp_date else 'Never' }}</p>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/manage-servers">Manage Servers</a>
+        {% if role == 'admin' %}
+            | <a href="/admin">Admin Panel</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    <h2>Scanning Status</h2>
+    <p>Server: {{ status.server_name }}</p>
+    <p>Scanning: {{ 'Yes' if status.is_scanning else 'No' }}</p>
+    <p>Progress: {{ status.progress }}%</p>
+
+    <h2>Recent Scans</h2>
+    <table border="1">
+        <tr>
+            <th>Timestamp</th>
+            <th>Server</th>
+            <th>Total Files</th>
+            <th>Suspicious</th>
+            <th>Threats</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.server_name }}</td>
+            <td>{{ log.total_files }}</td>
+            <td>{{ log.suspicious_files }}</td>
+            <td>{{ log.threats }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Your Servers</h2>
+    <ul>
+        {% for server in servers %}
+        <li>
+            {{ server.name }} ({{ server.host }})
+            <form action="/api/scan" method="post" style="display:inline;">
+                <input type="hidden" name="server_id" value="{{ server.id }}">
+                <button type="submit" {% if status.is_scanning %}disabled{% endif %}>Start Scan</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

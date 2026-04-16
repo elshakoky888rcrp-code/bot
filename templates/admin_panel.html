@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Antivirus SaaS</title>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/admin">Admin Panel</a>
+    </nav>
+    <hr>
+    <h2>Add New Client</h2>
+    <form action="/admin/add-client" method="post">
+        <label>Username: <input type="text" name="username" required></label><br>
+        <label>Password: <input type="password" name="password" required></label><br>
+        <label>Days Valid: <input type="number" name="days_valid" value="30" required></label><br>
+        <button type="submit">Add Client</button>
+    </form>
+
+    <hr>
+    <h2>Clients</h2>
+    <table border="1">
+        <tr>
+            <th>Username</th>
+            <th>License Key</th>
+            <th>Expiration</th>
+            <th>Actions</th>
+        </tr>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.username }}</td>
+            <td>{{ client.license_key }}</td>
+            <td>{{ client.expiration_date }}</td>
+            <td>
+                <form action="/admin/delete-client/{{ client.id }}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

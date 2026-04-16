@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Servers - Antivirus SaaS</title>
+</head>
+<body>
+    <h1>Manage Servers</h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/manage-servers">Manage Servers</a>
+        {% if role == 'admin' %}
+            | <a href="/admin">Admin Panel</a>
+        {% endif %}
+    </nav>
+    <hr>
+    <h2>Add New Server</h2>
+    <form action="/add-server" method="post">
+        <label>Name: <input type="text" name="name" required></label><br>
+        <label>Host: <input type="text" name="host" required></label><br>
+        <label>Port: <input type="number" name="port" value="22" required></label><br>
+        <label>User: <input type="text" name="user" required></label><br>
+        <label>Password: <input type="password" name="password" required></label><br>
+        <label>Remote Path: <input type="text" name="remote_path" required></label><br>
+        <button type="submit">Add Server</button>
+    </form>
+
+    <hr>
+    <h2>Existing Servers</h2>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Host</th>
+            <th>Actions</th>
+        </tr>
+        {% for server in servers %}
+        <tr>
+            <td>{{ server.name }}</td>
+            <td>{{ server.host }}</td>
+            <td>
+                <form action="/delete-server/{{ server.id }}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
